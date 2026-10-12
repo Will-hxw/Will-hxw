@@ -15,7 +15,6 @@
 # About — Xiaowei Hua
 
 - 🔭 Computer Science undergraduate at **Chongqing University (CQU)**, 2023–2027.
-* 🔭 **RePair: Learning to Recover from Tool-Use Failures via Structured Reflection** *(ICML, co-first, rejected)* — focusing on **structured reflection for multimodal tool-use agents**, using **SFT + GRPO** to learn failure diagnosis and corrective recovery from tool-use errors.
 - 🔭 Silver Medal, **International Collegiate Programming Contest (ICPC), 2025** | First Prize, Jiangxi **High School Mathematics League, 2021**.
 - 🔭 **Research Interests**: LLM reasoning and post-training, self-evolving agents, and intelligent retrieval, with a focus on multimodal reasoning, reinforcement learning, long-horizon agent learning, Agentic Retrieval, and long-term memory.
 - 🔭 Seeking master’s, **PhD**, or research assistant opportunities in **LLM reasoning and post-training, self-evolving agents, and intelligent retrieval**, especially multimodal reasoning and long-horizon agent learning, with the long-term goal of pursuing a PhD.
