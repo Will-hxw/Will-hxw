@@ -16,8 +16,8 @@
 
 - 🔭 Computer Science undergraduate at **Chongqing University (CQU)**, 2023–2027.
 - 🔭 Silver Medal, **International Collegiate Programming Contest (ICPC), 2025** | First Prize, Jiangxi **High School Mathematics League, 2021**.
-- 🔭 **Research Interests**: RL Infra, AI Infra, Agentic RL, and Agentic Infra.
-- 🔭 Seeking research assistant opportunities in **RL Infra, Agentic Infra, and AI Infra**.
+- 🔭 **Research Interests**: AI Infra — Post-Training / RL Infra, Agentic Infra / Runtime, and Generative OS, spanning virtualization, CXL memory, cluster scheduling, and heterogeneous vector search.
+- 🔭 Seeking research assistant opportunities in **AI Infra** (**Post-Training / RL Infra** and **Agentic Infra**).
 - 🔭 **Research Principles**: Build strong fundamentals, track the research frontier, develop ideas and insights from concrete problems, stay engaged with the community, and iterate through experiments.
 
 # Projects
