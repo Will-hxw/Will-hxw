@@ -16,19 +16,21 @@
 
 - 🔭 Computer Science undergraduate at **Chongqing University (CQU)**, 2023–2027.
 - 🔭 Silver Medal, **International Collegiate Programming Contest (ICPC), 2025** | First Prize, Jiangxi **High School Mathematics League, 2021**.
-- 🔭 **Research Interests**: LLM reasoning and post-training, self-evolving agents, and intelligent retrieval, with a focus on multimodal reasoning, reinforcement learning, long-horizon agent learning, Agentic Retrieval, and long-term memory.
-- 🔭 Seeking master’s, **PhD**, or research assistant opportunities in **LLM reasoning and post-training, self-evolving agents, and intelligent retrieval**, especially multimodal reasoning and long-horizon agent learning, with the long-term goal of pursuing a PhD.
+- 🔭 **Research Interests**: RL Infra, AI Infra, Agentic RL, and Agentic Infra.
+- 🔭 Seeking research assistant opportunities in **RL Infra, Agentic Infra, and AI Infra**.
 - 🔭 **Research Principles**: Build strong fundamentals, track the research frontier, develop ideas and insights from concrete problems, stay engaged with the community, and iterate through experiments.
+
 # Projects
 
-- **[drawio-diagram-builder](https://github.com/Will-hxw/drawio-diagram-builder-skill)** — Coding agent skill for generating draw.io diagrams from natural language.
+- **[Parlance](https://github.com/Will-hxw/parlance)** — Local desktop app for real-time bilingual meeting translation and AI assistance.
+- **[QQLore](https://github.com/Will-hxw/QQLore)** — Agentic retrieval and knowledge synthesis engine for instant messaging.
+- **[drawio-diagram-builder](https://github.com/Will-hxw/drawio-diagram-builder)** — Coding agent skill for generating draw.io diagrams from natural language.
 
 
 # Community Contributions
 
 - **[CQU-Beamer-LaTeXPPT](https://github.com/Will-hxw/CQU-Beamer-LaTeXPPT)** — Beamer LaTeX presentation template for Chongqing University.
-- **[Exam-Question-Bank](https://github.com/Will-hxw/Exam-Question-Bank)** — Online quiz platform for CQU party activist trainees.
-- **[Codex-Remote](https://github.com/Will-hxw/Codex-Remote)** — Bridge between Codex and IM platforms.
+- **[cqu-rudang](https://github.com/Will-hxw/cqu-rudang)** — Online quiz platform for CQU party activist trainees.
 
 
 # Blog
