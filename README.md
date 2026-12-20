@@ -30,7 +30,7 @@
 # Community Contributions
 
 - **[CQU-Beamer-LaTeXPPT](https://github.com/Will-hxw/CQU-Beamer-LaTeXPPT)** — Beamer LaTeX presentation template for Chongqing University.
-- **[cqu-rudang](https://github.com/Will-hxw/cqu-rudang)** — Online quiz platform for CQU party activist trainees.
+- **[CQU-Rudang](https://github.com/Will-hxw/cqu-rudang)** — Online quiz platform for CQU party activist trainees.
 
 
 # Blog
