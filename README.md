@@ -25,9 +25,9 @@
 
 🔭 I led the design and development of all six projects below.
 
-- 🚀 <a href="https://github.com/Will-hxw/QQLore/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/dark/qqlore.svg"><img align="right" width="196" src="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/light/qqlore.svg" alt="QQLore · language, stars and forks"></picture></a> [**QQLore**](https://github.com/Will-hxw/QQLore) — Search chat history and trace each summary back to its sources.
-- 🚀 <a href="https://github.com/Will-hxw/drawio-diagram-builder/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/dark/drawio-diagram-builder.svg"><img align="right" width="196" src="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/light/drawio-diagram-builder.svg" alt="drawio-diagram-builder · language, stars and forks"></picture></a> [**drawio-diagram-builder**](https://github.com/Will-hxw/drawio-diagram-builder) — Turn papers and code into editable draw.io diagrams.
-- 🚀 <a href="https://github.com/Will-hxw/parlance/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/dark/parlance.svg"><img align="right" width="196" src="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/light/parlance.svg" alt="Parlance · language, stars and forks"></picture></a> [**Parlance**](https://github.com/Will-hxw/parlance) — Live bilingual meeting translation, audio replay and AI assistance.
+- <a href="https://github.com/Will-hxw/QQLore/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/dark/qqlore.svg"><img align="right" width="196" src="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/light/qqlore.svg" alt="QQLore · language, stars and forks"></picture></a> [**QQLore**](https://github.com/Will-hxw/QQLore) — Search chat history and trace each summary back to its sources.
+- <a href="https://github.com/Will-hxw/drawio-diagram-builder/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/dark/drawio-diagram-builder.svg"><img align="right" width="196" src="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/light/drawio-diagram-builder.svg" alt="drawio-diagram-builder · language, stars and forks"></picture></a> [**drawio-diagram-builder**](https://github.com/Will-hxw/drawio-diagram-builder) — Turn papers and code into editable draw.io diagrams.
+- <a href="https://github.com/Will-hxw/parlance/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/dark/parlance.svg"><img align="right" width="196" src="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/light/parlance.svg" alt="Parlance · language, stars and forks"></picture></a> [**Parlance**](https://github.com/Will-hxw/parlance) — Live bilingual meeting translation, audio replay and AI assistance.
 
 <details>
 <summary>Project details and tools</summary>
@@ -49,16 +49,16 @@
 
 ### Community & academic projects
 
-- 📚 [**SysY Compiler**](https://github.com/Will-hxw/CQU-Compiler-Principles-SysY-Compiler) · A compiler course project that translates SysY to RISC-V assembly and tests the output with QEMU.
-- 📚 [**CQU-Beamer-LaTeXPPT**](https://github.com/Will-hxw/CQU-Beamer-LaTeXPPT) · LaTeX Beamer slides for research talks and thesis defenses at Chongqing University.
-- 📚 [**CQU-Rudang**](https://github.com/Will-hxw/cqu-rudang) · An online practice platform for students in Party activist training at Chongqing University.
+- [**SysY Compiler**](https://github.com/Will-hxw/CQU-Compiler-Principles-SysY-Compiler) · A compiler course project that translates SysY to RISC-V assembly and tests the output with QEMU.
+- [**CQU-Beamer-LaTeXPPT**](https://github.com/Will-hxw/CQU-Beamer-LaTeXPPT) · LaTeX Beamer slides for research talks and thesis defenses at Chongqing University.
+- [**CQU-Rudang**](https://github.com/Will-hxw/cqu-rudang) · An online practice platform for students in Party activist training at Chongqing University.
 
 ## Open source contributions · Merged PRs
 
-- 🔀 **browser-use/browser-use** · Redacted sensitive input in debug logs and removed an unreachable schema check [#4736](https://github.com/browser-use/browser-use/pull/4736) · [#4734](https://github.com/browser-use/browser-use/pull/4734)
-- 🔀 **microsoft/vscode-pull-request-github** · Fixed base branch lookup in the VS Code extension [#8698](https://github.com/microsoft/vscode-pull-request-github/pull/8698)
-- 🔀 **motherduckdb/mcp-server-motherduck** · Fixed execution of multi-statement SQL scripts [#85](https://github.com/motherduckdb/mcp-server-motherduck/pull/85)
-- 🔀 **lgazo/drawio-mcp-server** · Fixed MCP tool discovery in Claude Code [#51](https://github.com/lgazo/drawio-mcp-server/pull/51)
+- **browser-use/browser-use** · Redacted sensitive input in debug logs and removed an unreachable schema check [#4736](https://github.com/browser-use/browser-use/pull/4736) · [#4734](https://github.com/browser-use/browser-use/pull/4734)
+- **microsoft/vscode-pull-request-github** · Fixed base branch lookup in the VS Code extension [#8698](https://github.com/microsoft/vscode-pull-request-github/pull/8698)
+- **motherduckdb/mcp-server-motherduck** · Fixed execution of multi-statement SQL scripts [#85](https://github.com/motherduckdb/mcp-server-motherduck/pull/85)
+- **lgazo/drawio-mcp-server** · Fixed MCP tool discovery in Claude Code [#51](https://github.com/lgazo/drawio-mcp-server/pull/51)
 
 [All external merges ↗](https://github.com/search?q=author%3AWill-hxw+is%3Apr+is%3Amerged+is%3Apublic+-user%3AWill-hxw&type=pullrequests)
 
@@ -69,9 +69,9 @@
 
 ## Selected writing in Chinese
 
-- 📝 [Optimizing LLM Serving: FlashAttention, PagedAttention, Speculative Decoding and Disaggregated Prefill/Decode](https://xiaoweihua.cn/articles/u-QUkgSW5mcmE/llm-serving-flashattention-pagedattention-speculative-decoding-and-pd-disaggregation/)
-- 📝 [Designing Harnesses for Long-Running Agents](https://xiaoweihua.cn/articles/Agent/harness-design-for-long-running-agents/)
-- 📝 [Reinforcement Learning with Verifiable Rewards for Reasoning Models](https://xiaoweihua.cn/articles/u-TExNIFBvc3QtVHJhaW5pbmc/rlvr-and-reasoning-model-post-training/)
+- [Optimizing LLM Serving: FlashAttention, PagedAttention, Speculative Decoding and Disaggregated Prefill/Decode](https://xiaoweihua.cn/articles/u-QUkgSW5mcmE/llm-serving-flashattention-pagedattention-speculative-decoding-and-pd-disaggregation/)
+- [Designing Harnesses for Long-Running Agents](https://xiaoweihua.cn/articles/Agent/harness-design-for-long-running-agents/)
+- [Reinforcement Learning with Verifiable Rewards for Reasoning Models](https://xiaoweihua.cn/articles/u-TExNIFBvc3QtVHJhaW5pbmc/rlvr-and-reasoning-model-post-training/)
 
 <details>
 <summary>Browse by topic</summary>

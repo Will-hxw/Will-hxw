@@ -25,9 +25,9 @@
 
 🔭 以下六个项目均由我担任核心负责人，主导设计与开发。
 
-- 🚀 <a href="https://github.com/Will-hxw/QQLore/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/dark/qqlore.svg"><img align="right" width="196" src="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/light/qqlore.svg" alt="QQLore · 主要语言、获星与派生数"></picture></a> [**QQLore**](https://github.com/Will-hxw/QQLore) — 检索聊天记录，生成可回溯到原始消息的简报。
-- 🚀 <a href="https://github.com/Will-hxw/drawio-diagram-builder/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/dark/drawio-diagram-builder.svg"><img align="right" width="196" src="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/light/drawio-diagram-builder.svg" alt="drawio-diagram-builder · 主要语言、获星与派生数"></picture></a> [**drawio-diagram-builder**](https://github.com/Will-hxw/drawio-diagram-builder) — 从论文和代码生成可编辑的 draw.io 图表。
-- 🚀 <a href="https://github.com/Will-hxw/parlance/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/dark/parlance.svg"><img align="right" width="196" src="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/light/parlance.svg" alt="Parlance · 主要语言、获星与派生数"></picture></a> [**Parlance**](https://github.com/Will-hxw/parlance) — 本地双语会议实时翻译、原声回听与 AI 辅助。
+- <a href="https://github.com/Will-hxw/QQLore/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/dark/qqlore.svg"><img align="right" width="196" src="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/light/qqlore.svg" alt="QQLore · 主要语言、获星与派生数"></picture></a> [**QQLore**](https://github.com/Will-hxw/QQLore) — 检索聊天记录，生成可回溯到原始消息的简报。
+- <a href="https://github.com/Will-hxw/drawio-diagram-builder/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/dark/drawio-diagram-builder.svg"><img align="right" width="196" src="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/light/drawio-diagram-builder.svg" alt="drawio-diagram-builder · 主要语言、获星与派生数"></picture></a> [**drawio-diagram-builder**](https://github.com/Will-hxw/drawio-diagram-builder) — 从论文和代码生成可编辑的 draw.io 图表。
+- <a href="https://github.com/Will-hxw/parlance/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/dark/parlance.svg"><img align="right" width="196" src="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/light/parlance.svg" alt="Parlance · 主要语言、获星与派生数"></picture></a> [**Parlance**](https://github.com/Will-hxw/parlance) — 本地双语会议实时翻译、原声回听与 AI 辅助。
 
 <details>
 <summary>项目详情与使用过的技术</summary>
@@ -49,16 +49,16 @@
 
 ### 社区与学术项目
 
-- 📚 [**SysY Compiler**](https://github.com/Will-hxw/CQU-Compiler-Principles-SysY-Compiler) · 编译原理课程项目，将 SysY 编译为 RISC-V 汇编，并用 QEMU 验证。
-- 📚 [**CQU-Beamer-LaTeXPPT**](https://github.com/Will-hxw/CQU-Beamer-LaTeXPPT) · 面向重庆大学学术报告与答辩的 LaTeX Beamer 模板。
-- 📚 [**CQU-Rudang**](https://github.com/Will-hxw/cqu-rudang) · 重庆大学入党积极分子培训在线练习平台。
+- [**SysY Compiler**](https://github.com/Will-hxw/CQU-Compiler-Principles-SysY-Compiler) · 编译原理课程项目，将 SysY 编译为 RISC-V 汇编，并用 QEMU 验证。
+- [**CQU-Beamer-LaTeXPPT**](https://github.com/Will-hxw/CQU-Beamer-LaTeXPPT) · 面向重庆大学学术报告与答辩的 LaTeX Beamer 模板。
+- [**CQU-Rudang**](https://github.com/Will-hxw/cqu-rudang) · 重庆大学入党积极分子培训在线练习平台。
 
 ## 开源贡献 · 已合并的 PR
 
-- 🔀 **browser-use/browser-use** · 对调试日志中的敏感输入脱敏，移除不可达的 Schema 校验项 [#4736](https://github.com/browser-use/browser-use/pull/4736) · [#4734](https://github.com/browser-use/browser-use/pull/4734)
-- 🔀 **microsoft/vscode-pull-request-github** · 修复 VS Code 扩展中的目标分支查找逻辑 [#8698](https://github.com/microsoft/vscode-pull-request-github/pull/8698)
-- 🔀 **motherduckdb/mcp-server-motherduck** · 修复多语句 SQL 脚本执行问题 [#85](https://github.com/motherduckdb/mcp-server-motherduck/pull/85)
-- 🔀 **lgazo/drawio-mcp-server** · 修复 Claude Code 识别 MCP 工具时的兼容性问题 [#51](https://github.com/lgazo/drawio-mcp-server/pull/51)
+- **browser-use/browser-use** · 对调试日志中的敏感输入脱敏，移除不可达的 Schema 校验项 [#4736](https://github.com/browser-use/browser-use/pull/4736) · [#4734](https://github.com/browser-use/browser-use/pull/4734)
+- **microsoft/vscode-pull-request-github** · 修复 VS Code 扩展中的目标分支查找逻辑 [#8698](https://github.com/microsoft/vscode-pull-request-github/pull/8698)
+- **motherduckdb/mcp-server-motherduck** · 修复多语句 SQL 脚本执行问题 [#85](https://github.com/motherduckdb/mcp-server-motherduck/pull/85)
+- **lgazo/drawio-mcp-server** · 修复 Claude Code 识别 MCP 工具时的兼容性问题 [#51](https://github.com/lgazo/drawio-mcp-server/pull/51)
 
 [查看全部外部合并记录 ↗](https://github.com/search?q=author%3AWill-hxw+is%3Apr+is%3Amerged+is%3Apublic+-user%3AWill-hxw&type=pullrequests)
 
@@ -69,9 +69,9 @@
 
 ## 精选文章
 
-- 📝 [大模型服务优化：FlashAttention、PagedAttention、推测解码与 PD 解耦](https://xiaoweihua.cn/articles/u-QUkgSW5mcmE/llm-serving-flashattention-pagedattention-speculative-decoding-and-pd-disaggregation/)
-- 📝 [长程 Agent 的 Harness 设计](https://xiaoweihua.cn/articles/Agent/harness-design-for-long-running-agents/)
-- 📝 [RLVR 与推理模型后训练](https://xiaoweihua.cn/articles/u-TExNIFBvc3QtVHJhaW5pbmc/rlvr-and-reasoning-model-post-training/)
+- [大模型服务优化：FlashAttention、PagedAttention、推测解码与 PD 解耦](https://xiaoweihua.cn/articles/u-QUkgSW5mcmE/llm-serving-flashattention-pagedattention-speculative-decoding-and-pd-disaggregation/)
+- [长程 Agent 的 Harness 设计](https://xiaoweihua.cn/articles/Agent/harness-design-for-long-running-agents/)
+- [RLVR 与推理模型后训练](https://xiaoweihua.cn/articles/u-TExNIFBvc3QtVHJhaW5pbmc/rlvr-and-reasoning-model-post-training/)
 
 <details>
 <summary>按专题浏览</summary>
