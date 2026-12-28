@@ -1,4 +1,7 @@
-<img src="assets/header.svg" width="100%" alt="Xiaowei Hua · Zhejiang University · AI Infrastructure, Agent Systems, Generative OS">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-05-dark.svg">
+  <img src="assets/header-05-light.svg" width="100%" alt="Xiaowei Hua · Zhejiang University · AI Infrastructure, Agent Systems, Generative OS">
+</picture>
 
 <p align="center"><em>“Stay hungry, stay foolish.”</em> &nbsp; 求知若饥，虚心若愚。 — Steve Jobs</p>
 

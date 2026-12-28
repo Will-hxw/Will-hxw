@@ -1,4 +1,7 @@
-<img src="assets/header.svg" width="100%" alt="华晓蔚 · Xiaowei Hua · 浙江大学 · AI 基础设施、智能体系统与生成式操作系统">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-05-dark.svg">
+  <img src="assets/header-05-light.svg" width="100%" alt="华晓蔚 · Xiaowei Hua · 浙江大学 · AI 基础设施、智能体系统与生成式操作系统">
+</picture>
 
 <p align="center">求知若饥，虚心若愚。 &nbsp; <em>“Stay hungry, stay foolish.”</em> — Steve Jobs</p>
 
