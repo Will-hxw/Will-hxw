@@ -28,9 +28,9 @@
 
 🔭 以下六个项目均由我担任核心负责人，主导设计与开发。
 
-- <a href="https://github.com/Will-hxw/QQLore/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/dark/qqlore.svg"><img align="right" width="196" src="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/light/qqlore.svg" alt="QQLore · 主要语言、获星与派生数"></picture></a> [**QQLore**](https://github.com/Will-hxw/QQLore) — 检索聊天记录，生成可回溯到原始消息的简报。
-- <a href="https://github.com/Will-hxw/drawio-diagram-builder/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/dark/drawio-diagram-builder.svg"><img align="right" width="196" src="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/light/drawio-diagram-builder.svg" alt="drawio-diagram-builder · 主要语言、获星与派生数"></picture></a> [**drawio-diagram-builder**](https://github.com/Will-hxw/drawio-diagram-builder) — 从论文和代码生成可编辑的 draw.io 图表。
-- <a href="https://github.com/Will-hxw/parlance/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/dark/parlance.svg"><img align="right" width="196" src="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/light/parlance.svg" alt="Parlance · 主要语言、获星与派生数"></picture></a> [**Parlance**](https://github.com/Will-hxw/parlance) — 本地双语会议实时翻译、原声回听与 AI 辅助。
+- <a href="https://github.com/Will-hxw/QQLore"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/dark/qqlore.svg"><img align="right" width="196" src="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/light/qqlore.svg" alt="QQLore · 主要语言、获星与派生数"></picture></a> [**QQLore**](https://github.com/Will-hxw/QQLore) — 检索聊天记录，生成可回溯到原始消息的简报。
+- <a href="https://github.com/Will-hxw/drawio-diagram-builder"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/dark/drawio-diagram-builder.svg"><img align="right" width="196" src="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/light/drawio-diagram-builder.svg" alt="drawio-diagram-builder · 主要语言、获星与派生数"></picture></a> [**drawio-diagram-builder**](https://github.com/Will-hxw/drawio-diagram-builder) — 从论文和代码生成可编辑的 draw.io 图表。
+- <a href="https://github.com/Will-hxw/parlance"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/dark/parlance.svg"><img align="right" width="196" src="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/light/parlance.svg" alt="Parlance · 主要语言、获星与派生数"></picture></a> [**Parlance**](https://github.com/Will-hxw/parlance) — 本地双语会议实时翻译、原声回听与 AI 辅助。
 
 <details>
 <summary>项目详情与使用过的技术</summary>
@@ -112,5 +112,5 @@
 </p>
 
 <p align="center">
-  <img width="640" src="./assets/account-2026-12-29.svg" alt="含私有仓库的语言分布、PR 与提交时段快照">
+  <img width="640" src="./assets/account-2026-12-29.svg" alt="公开与私有仓库、PR 和语言代码量占比 · 2026-12-29">
 </p>

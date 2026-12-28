@@ -28,9 +28,9 @@
 
 🔭 I led the design and development of all six projects below.
 
-- <a href="https://github.com/Will-hxw/QQLore/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/dark/qqlore.svg"><img align="right" width="196" src="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/light/qqlore.svg" alt="QQLore · language, stars and forks"></picture></a> [**QQLore**](https://github.com/Will-hxw/QQLore) — Search chat history and trace each summary back to its sources.
-- <a href="https://github.com/Will-hxw/drawio-diagram-builder/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/dark/drawio-diagram-builder.svg"><img align="right" width="196" src="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/light/drawio-diagram-builder.svg" alt="drawio-diagram-builder · language, stars and forks"></picture></a> [**drawio-diagram-builder**](https://github.com/Will-hxw/drawio-diagram-builder) — Turn papers and code into editable draw.io diagrams.
-- <a href="https://github.com/Will-hxw/parlance/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/dark/parlance.svg"><img align="right" width="196" src="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/light/parlance.svg" alt="Parlance · language, stars and forks"></picture></a> [**Parlance**](https://github.com/Will-hxw/parlance) — Live bilingual meeting translation, audio replay and AI assistance.
+- <a href="https://github.com/Will-hxw/QQLore"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/dark/qqlore.svg"><img align="right" width="196" src="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/light/qqlore.svg" alt="QQLore · language, stars and forks"></picture></a> [**QQLore**](https://github.com/Will-hxw/QQLore) — Search chat history and trace each summary back to its sources.
+- <a href="https://github.com/Will-hxw/drawio-diagram-builder"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/dark/drawio-diagram-builder.svg"><img align="right" width="196" src="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/light/drawio-diagram-builder.svg" alt="drawio-diagram-builder · language, stars and forks"></picture></a> [**drawio-diagram-builder**](https://github.com/Will-hxw/drawio-diagram-builder) — Turn papers and code into editable draw.io diagrams.
+- <a href="https://github.com/Will-hxw/parlance"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/dark/parlance.svg"><img align="right" width="196" src="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/light/parlance.svg" alt="Parlance · language, stars and forks"></picture></a> [**Parlance**](https://github.com/Will-hxw/parlance) — Live bilingual meeting translation, audio replay and AI assistance.
 
 <details>
 <summary>Project details and tools</summary>
@@ -112,5 +112,5 @@
 </p>
 
 <p align="center">
-  <img width="640" src="./assets/account-2026-12-29.svg" alt="Account snapshot including private repositories, languages, pull requests and commit times">
+  <img width="640" src="./assets/account-2026-12-29.svg" alt="Public and private repositories, pull requests and language shares by bytes · 2026-12-29">
 </p>
