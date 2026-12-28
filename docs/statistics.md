@@ -6,9 +6,9 @@ These charts describe public activity. They are not measures of expertise. 图�
 
 ## Data sources
 
-The two lead cards use the same public GitHub Readme Stats endpoints and query options as [WJZ-P](https://github.com/WJZ-P), with the username set to Will-hxw.
+The two lead cards use the same public GitHub Readme Stats endpoints as [WJZ-P](https://github.com/WJZ-P). The statistics card requests all-time commits with `include_all_commits=true`.
 
-- [My GitHub Statistics](https://github-readme-stats-eight-theta.vercel.app/api?username=Will-hxw&card_width=500&show_icons=true&locale=en) supplies the grade, stars, commits for the year shown, PRs, issues and repositories contributed to. The grade is the provider's own result. It is not a GitHub rating.
+- [My GitHub Statistics](https://github-readme-stats-eight-theta.vercel.app/api?username=Will-hxw&card_width=500&show_icons=true&locale=en&include_all_commits=true) supplies the grade, stars, all-time commits, PRs, issues and repositories contributed to. Its commit total may differ from the public search count on the collaboration card. The grade is the provider's own result. It is not a GitHub rating.
 - [My Programming Languages](https://github-readme-stats-eight-theta.vercel.app/api/top-langs?username=Will-hxw&card_width=500&show_icons=true&locale=en&layout=compact) shows the provider's language percentages. They reflect its repository selection and can differ from the primary-language donut chart.
 
 GitHub proxies these images. This third-party deployment has its own cache and availability. It receives the public username, never a GitHub token. The remaining cards use the local generator described below.
@@ -26,7 +26,7 @@ GitHub proxies these images. This third-party deployment has its own cache and a
 
 ## 中文说明
 
-- 综合评级、获星、当年提交、PR、Issue、参与仓库和语言横条图来自 README 中直连的第三方服务。该服务独立缓存，评级不是 GitHub 官方评价。
+- 综合评级、获星、历史累计提交、PR、Issue、参与仓库和语言横条图来自 README 中直连的第三方服务。综合卡启用 `include_all_commits=true`，其提交总数与协作卡的公开搜索计数可能不同。该服务独立缓存，评级不是 GitHub 官方评价。
 - 其余统计由 GitHub Actions 定时生成。注册日期采用 UTC，公开仓库含 Fork，另列非 Fork 数量。语言环图按非 Fork 仓库的主语言计数。
 - 协作卡的累计提交数按公开搜索索引统计，可能含镜像重复项。近 365 天的提交时段图按 SHA 去重，采用东八区作者时间。
 - 合并率为已合并 PR 数除以已结束 PR 数。外部合并排除本人名下的仓库。评审统计近 365 天提交的公开评审记录，含仅评论的评审。

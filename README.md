@@ -89,7 +89,7 @@
 ## GitHub Stats
 
 <p align="center">
-  <img width="590" src="https://github-readme-stats-eight-theta.vercel.app/api?username=Will-hxw&amp;card_width=500&amp;show_icons=true&amp;locale=en" alt="My GitHub Statistics">
+  <img width="590" src="https://github-readme-stats-eight-theta.vercel.app/api?username=Will-hxw&amp;card_width=500&amp;show_icons=true&amp;locale=en&amp;include_all_commits=true" alt="My GitHub Statistics · all-time commits">
 </p>
 
 <p align="center">

@@ -177,9 +177,9 @@ class ProfileTests(unittest.TestCase):
         )
         for filename in ("README.md", "README.zh-CN.md"):
             page = (root / filename).read_text(encoding="utf8")
-            self.assertIn(f'src="{api}{params}"', page)
+            self.assertIn(f'src="{api}{params}&amp;include_all_commits=true"', page)
             self.assertIn(f'src="{api}/top-langs{params}&amp;layout=compact"', page)
-            self.assertNotIn("include_all_commits", page)
+            self.assertEqual(page.count("include_all_commits"), 1)
             for name in ("profile-details", "repo-time", "collaboration"):
                 self.assertIn(f"/generated/{name}.svg", page)
 

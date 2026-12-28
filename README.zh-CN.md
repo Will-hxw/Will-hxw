@@ -89,7 +89,7 @@
 ## GitHub 统计
 
 <p align="center">
-  <img width="590" src="https://github-readme-stats-eight-theta.vercel.app/api?username=Will-hxw&amp;card_width=500&amp;show_icons=true&amp;locale=en" alt="GitHub 年度提交、获星、PR、议题、参与仓库和评级">
+  <img width="590" src="https://github-readme-stats-eight-theta.vercel.app/api?username=Will-hxw&amp;card_width=500&amp;show_icons=true&amp;locale=en&amp;include_all_commits=true" alt="GitHub 累计提交、获星、PR、议题、参与仓库和评级">
 </p>
 
 <p align="center">
