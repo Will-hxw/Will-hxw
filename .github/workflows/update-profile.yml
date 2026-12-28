@@ -1,0 +1,50 @@
+name: Update profile graphics
+on:
+  schedule:
+    - cron: '23 4,16 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - 'tests/**'
+      - '.github/workflows/update-profile.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: profile-svg
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/main' && github.repository == 'Will-hxw/Will-hxw'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      pull-requests: read
+      issues: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Install locked chart dependencies
+        working-directory: scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Test and generate both themes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -B -m unittest discover -s tests -v
+          python3 -B scripts/generate.py "$RUNNER_TEMP/cards"
+      - name: Publish validated SVG files only
+        run: |
+          set -euo pipefail
+          git fetch origin refs/heads/generated:refs/remotes/origin/generated
+          git worktree add --detach "$RUNNER_TEMP/publish" origin/generated
+          cd "$RUNNER_TEMP/publish"
+          cp -R "$RUNNER_TEMP/cards/." .
+          git add -- light dark ./*.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'chore(profile): refresh public statistics'
+          git push origin HEAD:refs/heads/generated

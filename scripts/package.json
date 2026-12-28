@@ -1,0 +1,9 @@
+{
+  "name": "will-hxw-profile-cards",
+  "private": true,
+  "description": "Render GitHub Profile Summary Cards offline",
+  "dependencies": {
+    "d3": "6.7.0",
+    "jsdom": "26.1.0"
+  }
+}
