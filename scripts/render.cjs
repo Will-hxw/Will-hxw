@@ -7,11 +7,14 @@ const { Icon } = require('./summary/const/icon');
 const { resolveTheme } = require('./summary/const/theme');
 const { Card } = require('./summary/templates/card');
 const { createDetailCard } = require('./summary/templates/profile-details-card');
-const { createStatsCard } = require('./summary/templates/stats-card');
 const { createDonutChartCard } = require('./summary/templates/donut-chart-card');
 const { createProductiveCard } = require('./summary/templates/productive-time-card');
 
-const theme = resolveTheme('react');
+// Match the white cards linked directly in both profile READMEs.
+const theme = resolveTheme('default', {
+  title: '#2f80ed', text: '#333333', background: '#fffefe',
+  border: '#e4e2e2', icon: '#4c71f2', chart: '#539bf5',
+});
 const data = JSON.parse(fs.readFileSync(0, 'utf8'));
 const numbers = new Intl.NumberFormat('en-US');
 const colors = new Map(Object.entries({
@@ -41,38 +44,26 @@ function profile() {
     numbers.format(d3.sum(days, day => day.contributionCount)) + ' contributions in 365 days');
 }
 
-function stats() {
-  return createStatsCard('Stats', indexed([
-    [Icon.STAR, 'Total Stars:', data.stars],
-    [Icon.COMMIT, 'Total Commits:', data.commits],
-    [Icon.PULL_REQUEST, 'Total PRs:', data.prs],
-    [Icon.ISSUE, 'Total Issues:', data.issues],
-    [Icon.REPOS, 'Contributed to:', data.contributed],
-  ]), theme);
-}
-
 function collaboration() {
-  const svg = createStatsCard('Collaboration', indexed([
-    [Icon.PEOPLE, 'Followers:', data.followers],
-    [Icon.MERGE, 'Merged PRs:', data.merged],
-    [Icon.PR, 'Merge rate:', data.rate],
-    [Icon.CODE_REVIEW, 'Reviews (1y):', data.reviews],
-    [Icon.LINK, 'Ext. merges:', data.external],
-  ]), theme);
-  const root = new JSDOM(svg, {contentType: 'image/svg+xml'}).window.document.documentElement;
-  const holder = d3.select(root).select('g[transform="translate(220,20)"]');
-  holder.selectAll('*').remove();
-  const [grade, score] = data.rank;
-  const length = 2 * Math.PI * 38;
-  for (const [color, ratio] of [[theme.title, 1], [theme.chart, score]]) {
-    holder.append('circle').attr('cx', 47).attr('cy', 42).attr('r', 38)
-      .attr('fill', 'none').attr('stroke', color).attr('stroke-opacity', ratio === 1 ? 0.18 : 1)
-      .attr('stroke-width', 6).attr('stroke-dasharray', ratio * length + ' ' + length)
-      .attr('transform', 'rotate(-90 47 42)');
-  }
-  text(holder, 47, 52, grade, 30, 'middle');
-  text(holder, 47, 105, 'Overall rank', 13, 'middle');
-  return root.outerHTML;
+  const card = new Card('Collaboration', 700, 157, theme);
+  const svg = card.getSVG();
+  text(svg, 670, -2, 'Updated ' + data.today + ' · UTC+8', 12, 'end', '#57606a');
+  const rows = [
+    [Icon.COMMIT, 'Public commits (all time)', numbers.format(data.commits)],
+    [Icon.MERGE, 'Merged PRs', numbers.format(data.merged)],
+    [Icon.PEOPLE, 'Followers', numbers.format(data.followers)],
+    [Icon.PR, 'Merge rate (closed PRs)', data.rate],
+    [Icon.CODE_REVIEW, 'Reviews (365 days)', numbers.format(data.reviews)],
+    [Icon.LINK, 'External merges', numbers.format(data.external)],
+  ];
+  rows.forEach(([icon, label, value], i) => {
+    const x = 30 + (i % 2) * 340;
+    const y = 31 + Math.floor(i / 2) * 30;
+    svg.append('g').attr('fill', theme.icon).attr('transform', 'translate(' + x + ',' + (y - 13) + ')').html(icon);
+    text(svg, x + 24, y, label);
+    text(svg, x + 300, y, value, 15, 'end');
+  });
+  return card.toString();
 }
 
 function languageItems(pairs) {
@@ -106,24 +97,6 @@ function donut(title, pairs, total) {
   return root.outerHTML;
 }
 
-function codeSize() {
-  const card = new Card('Top Languages by Code Size', 700, 158, theme);
-  const svg = card.getSVG();
-  text(svg, 670, -2, 'Updated ' + data.today + ' · UTC+8', 12, 'end');
-  let left = 30;
-  languageItems(data.sizes).forEach(({name, value, color}, i) => {
-    const x = 30 + (i % 3) * 218;
-    const y = 65 + Math.floor(i / 3) * 27;
-    svg.append('rect').attr('x', left).attr('y', 20).attr('width', value * 640)
-      .attr('height', 14).attr('fill', color);
-    left += value * 640;
-    svg.append('rect').attr('x', x).attr('y', y-12).attr('width', 13)
-      .attr('height', 13).attr('fill', color);
-    text(svg, x+18, y, name + '  ' + d3.format('.1%')(value));
-  });
-  return card.toString();
-}
-
 // Pair native 340x200 SVGs without stretching or stacking in narrower profile columns.
 function pair(a, b) {
   const root = new JSDOM('<svg xmlns="http://www.w3.org/2000/svg" width="700" height="200" viewBox="0 0 700 200"/>',
@@ -136,8 +109,8 @@ function pair(a, b) {
 
 const cards = {
   'profile-details': profile(),
-  'stats-repos': pair(stats(), donut('Top Languages by Repo', data.counts, data.originals)),
-  'collaboration-time': pair(collaboration(), createProductiveCard(data.hours, theme, 8)),
-  'code-size': codeSize(),
+  'repo-time': pair(donut('Top Languages by Repo', data.counts, data.originals),
+    createProductiveCard(data.hours, theme, 8)),
+  'collaboration': collaboration(),
 };
 process.stdout.write(JSON.stringify(cards));

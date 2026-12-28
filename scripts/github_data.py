@@ -84,11 +84,9 @@ def repositories():
     while True:
         query = """{user(login:"Will-hxw"){
           createdAt followers{totalCount}
-          repositoriesContributedTo(privacy:PUBLIC,contributionTypes:[COMMIT,ISSUE,PULL_REQUEST,REPOSITORY]){totalCount}
           repositories(privacy:PUBLIC,ownerAffiliations:OWNER,first:50,after:%s){
             totalCount pageInfo{hasNextPage endCursor}
-            nodes{name isFork stargazerCount forkCount primaryLanguage{name}
-              languages(first:100){totalSize edges{size node{name}}}}
+            nodes{name isFork stargazerCount forkCount primaryLanguage{name}}
           }}}""" % json.dumps(cursor)
         user = api("graphql", query)["data"]["user"]
         page = user["repositories"]
@@ -99,27 +97,19 @@ def repositories():
         cursor = page["pageInfo"]["endCursor"]
     if len(repos) != page["totalCount"]:
         raise ValueError("Repository pagination changed during collection")
-    sizes, counts, projects = Counter(), Counter(), {}
+    counts, projects = Counter(), {}
     originals = [r for r in repos.values() if not r["isFork"]]
     for r in originals:
         lang = (r["primaryLanguage"] or {}).get("name", "Unclassified")
         counts[lang] += 1
-        languages = r["languages"]
-        if sum(x["size"] for x in languages["edges"]) != languages["totalSize"]:
-            raise ValueError("Truncated language list")
-        for edge in languages["edges"]:
-            sizes[edge["node"]["name"]] += edge["size"]
         if r["name"] in PROJECTS:
             projects[r["name"]] = [lang, r["stargazerCount"], r["forkCount"]]
     return dict(
         joined=user["createdAt"][:10],
         followers=user["followers"]["totalCount"],
-        contributed=user["repositoriesContributedTo"]["totalCount"],
         repos=len(repos),
         originals=len(originals),
-        sizes=sizes,
         counts=counts,
-        stars=sum(r["stargazerCount"] for r in originals),
         projects=projects,
     )
 
@@ -217,11 +207,9 @@ def collect():
         print("Calendar", year, flush=True)
         data["days"].update(retry(lambda: public_calendar(year)))
     for key, terms in [
-        ("prs", "is:pr"),
         ("closed", "is:pr is:closed"),
         ("merged", "is:pr is:merged"),
         ("external", f"is:pr is:merged -user:{USER}"),
-        ("issues", "is:issue"),
     ]:
         print(key, flush=True)
         data[key] = search("issues", f"author:{USER} {terms}")["total_count"]

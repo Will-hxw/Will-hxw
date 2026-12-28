@@ -9,7 +9,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import github_data as source
 from generate import build, chart_data, project_text
-from metrics import DAY, groups, merge_rate, rank, validate
+from metrics import DAY, groups, merge_rate, validate
 
 
 class RequestTests(unittest.TestCase):
@@ -61,19 +61,14 @@ class ProfileTests(unittest.TestCase):
             joined="2025-01-01",
             repos=2,
             originals=1,
-            prs=3,
             merged=2,
             closed=2,
             external=1,
-            issues=1,
             followers=2,
-            stars=5,
             commits=42,
             reviews=0,
-            contributed=2,
             hours=[1] * 24,
             counts={"C++": 1},
-            sizes={"C++": 10},
             days={str(today - DAY * i): 1 for i in range(366)},
             projects={n: ["C++", 5, 0] for n in source.PROJECTS},
         )
@@ -82,24 +77,6 @@ class ProfileTests(unittest.TestCase):
         self.assertEqual(merge_rate(0, 0), "—")
         self.assertEqual(merge_rate(26, 105), "24.8%")
 
-    def test_rank(self):
-        self.assertEqual(
-            rank(
-                dict(
-                    commits=655, prs=107, issues=14, reviews=51, stars=473, followers=12
-                )
-            )[0],
-            "A-",
-        )
-        self.assertEqual(
-            rank(
-                dict.fromkeys(
-                    ["commits", "prs", "issues", "reviews", "stars", "followers"], 0
-                )
-            ),
-            ("C", 0),
-        )
-
     def test_languages(self):
         self.assertEqual(groups({}), [])
         items = groups({str(i): i for i in range(1, 9)})
@@ -107,7 +84,7 @@ class ProfileTests(unittest.TestCase):
         self.assertAlmostEqual(sum(v for _, v in items), 1)
 
     def test_inconsistent_totals(self):
-        for change in [dict(hours=[]), dict(merged=4), dict(days={}), dict(stars=0)]:
+        for change in [dict(hours=[]), dict(merged=4), dict(days={}), dict(commits=0)]:
             with self.assertRaises(ValueError):
                 validate({**self.data, **change})
 
@@ -153,32 +130,58 @@ class ProfileTests(unittest.TestCase):
                 build({**self.data, "projects": {}}, target)
             self.assertFalse(target.exists())
             build(self.data, target)
-            self.assertEqual(len(list(target.rglob("*.svg"))), 10)
+            self.assertEqual(len(list(target.rglob("*.svg"))), 9)
             for svg in target.rglob("*.svg"):
                 content = svg.read_text(encoding="utf8")
                 self.assertNotIn("gradient", content.lower())
                 if svg.parent == target:
-                    for style in ("Segoe UI", "#20232a", "#61dafb", "gpsc-root"):
+                    for style in (
+                        "Segoe UI",
+                        "#fffefe",
+                        "#2f80ed",
+                        "#e4e2e2",
+                        "gpsc-root",
+                    ):
                         self.assertIn(style, content)
-            combined = (target / "collaboration-time.svg").read_text(encoding="utf8")
+            combined = (target / "collaboration.svg").read_text(encoding="utf8")
             for field in (
-                "Followers:",
-                "Merged PRs:",
-                "Merge rate:",
-                "Reviews (1y):",
-                "Ext. merges:",
-                "Overall rank",
-                "Commits (UTC +8.00)",
+                "Followers",
+                "Merged PRs",
+                "Merge rate (closed PRs)",
+                "Reviews (365 days)",
+                "External merges",
+                "Public commits (all time)",
+                "Updated",
             ):
                 self.assertIn(field, combined)
-            self.assertEqual(combined.count("<circle"), 2)
+            activity = (target / "repo-time.svg").read_text(encoding="utf8")
+            self.assertIn("Commits (UTC +8.00)", activity)
+            self.assertIn("Top Languages by Repo", activity)
             for file in target.glob("*.svg"):
                 content = file.read_text(encoding="utf8")
-                self.assertNotIn("Top Languages by Commit", content)
-                self.assertNotIn("Contribution Streak", content)
-                self.assertNotIn("Weekly contributions", content)
+                for retired in (
+                    "Top Languages by Commit",
+                    "Contribution Streak",
+                    "Overall rank",
+                    "#20232a",
+                ):
+                    self.assertNotIn(retired, content)
             with self.assertRaises(FileExistsError):
                 build(self.data, target)
+
+    def test_same_public_stats_endpoints_in_both_languages(self):
+        root = Path(__file__).resolve().parents[1]
+        api = "https://github-readme-stats-eight-theta.vercel.app/api"
+        params = (
+            "?username=Will-hxw&amp;card_width=500&amp;show_icons=true&amp;locale=en"
+        )
+        for filename in ("README.md", "README.zh-CN.md"):
+            page = (root / filename).read_text(encoding="utf8")
+            self.assertIn(f'src="{api}{params}"', page)
+            self.assertIn(f'src="{api}/top-langs{params}&amp;layout=compact"', page)
+            self.assertNotIn("include_all_commits", page)
+            for name in ("profile-details", "repo-time", "collaboration"):
+                self.assertIn(f"/generated/{name}.svg", page)
 
     def test_temporal_coverage(self):
         charts = chart_data(self.data)

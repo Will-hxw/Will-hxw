@@ -10,14 +10,9 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from github_data import PROJECTS, collect
-from metrics import DAY, groups, merge_rate, rank, validate
+from metrics import DAY, groups, merge_rate, validate
 
-CHARTS = {
-    "profile-details",
-    "stats-repos",
-    "collaboration-time",
-    "code-size",
-}
+CHARTS = {"profile-details", "repo-time", "collaboration"}
 
 
 def chart_data(data):
@@ -33,23 +28,18 @@ def chart_data(data):
                 "repos",
                 "originals",
                 "followers",
-                "stars",
                 "commits",
-                "prs",
-                "issues",
                 "merged",
                 "reviews",
                 "external",
-                "contributed",
                 "today",
                 "hours",
             )
         },
         "total": sum(v for k, v in calendar.items() if k <= data["today"]),
         "year": list(zip(year, days)),
-        "rank": rank(data),
         "rate": merge_rate(data["merged"], data["closed"]),
-        **{key: groups(data[key]) for key in ("counts", "sizes")},
+        "counts": groups(data["counts"]),
     }
 
 
