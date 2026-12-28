@@ -2,15 +2,13 @@
   <title>Xiaowei Hua · Zhejiang University</title>
   <desc>AI Infrastructure · Agent Systems · Generative OS</desc>
   <style>
-    #foot stop { stop-color: #fff }
-    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; fill: #f0f6fc }
-    .school { fill: #c5cfd9 }
-    stop { stop-color: #0d1117 }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; fill: #182331 }
+    .school { fill: #455366 }
+    stop { stop-color: #fff }
     @media (prefers-color-scheme: dark) {
-      text { fill: #182331 }
-      .school { fill: #455366 }
-      stop { stop-color: #fff }
-      #foot stop { stop-color: #0d1117 }
+      text { fill: #f0f6fc }
+      .school { fill: #c5cfd9 }
+      stop { stop-color: #0d1117 }
     }
   </style>
   <defs>
