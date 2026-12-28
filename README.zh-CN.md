@@ -92,11 +92,11 @@
 ## GitHub 统计
 
 <p align="center">
-  <img width="640" src="https://github-readme-stats-eight-theta.vercel.app/api?username=Will-hxw&amp;line_height=20&amp;show_icons=true&amp;locale=en&amp;include_all_commits=true&amp;count_private=true" alt="GitHub 累计提交（含受限活动）、获星、PR、议题、参与仓库和评级">
+  <a href="https://github.com/anuraghazra/github-readme-stats/blob/d650a91e4535387e8d9c67a90e8dbaa557d29ed4/src/calculateRank.js"><img width="640" src="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/stats.svg" alt="GitHub 公开统计与 GitHub Readme Stats 评级"></a>
 </p>
 
 <p align="center">
-  <img width="640" src="https://github-readme-stats-eight-theta.vercel.app/api/top-langs?username=Will-hxw&amp;card_width=590&amp;show_icons=true&amp;locale=en&amp;layout=compact" alt="编程语言代码量分布">
+  <img width="640" src="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/languages.svg" alt="编程语言代码量分布">
 </p>
 
 <p align="center">
@@ -111,11 +111,6 @@
   <img width="640" src="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/collaboration.svg" alt="协作统计与关注者">
 </p>
 
-<details>
-<summary>公开与私有汇总 · 55 个仓库 · 111 个 PR · 29 个已合并 · 2026-12-29</summary>
-
 <p align="center">
   <img width="640" src="./assets/account-2026-12-29.svg" alt="含私有仓库的语言分布、PR 与提交时段快照">
 </p>
-
-</details>

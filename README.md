@@ -92,11 +92,11 @@
 ## GitHub Stats
 
 <p align="center">
-  <img width="640" src="https://github-readme-stats-eight-theta.vercel.app/api?username=Will-hxw&amp;line_height=20&amp;show_icons=true&amp;locale=en&amp;include_all_commits=true&amp;count_private=true" alt="My GitHub Statistics · all-time commits with restricted activity">
+  <a href="https://github.com/anuraghazra/github-readme-stats/blob/d650a91e4535387e8d9c67a90e8dbaa557d29ed4/src/calculateRank.js"><img width="640" src="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/stats.svg" alt="My GitHub Statistics · GitHub Readme Stats"></a>
 </p>
 
 <p align="center">
-  <img width="640" src="https://github-readme-stats-eight-theta.vercel.app/api/top-langs?username=Will-hxw&amp;card_width=590&amp;show_icons=true&amp;locale=en&amp;layout=compact" alt="My Programming Languages">
+  <img width="640" src="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/languages.svg" alt="My Programming Languages">
 </p>
 
 <p align="center">
@@ -111,11 +111,6 @@
   <img width="640" src="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/collaboration.svg" alt="Collaboration and followers">
 </p>
 
-<details>
-<summary>Public + private · 55 repositories · 111 PRs · 29 merged · 2026-12-29</summary>
-
 <p align="center">
   <img width="640" src="./assets/account-2026-12-29.svg" alt="Account snapshot including private repositories, languages, pull requests and commit times">
 </p>
-
-</details>
