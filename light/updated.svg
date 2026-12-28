@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="230" height="32"
+ viewBox="0 0 230 32" font-family="Segoe UI,Arial,sans-serif">
+<title>Last updated</title>
+<defs>
+ <linearGradient id="surface" x2=".9" y2=".6">
+  <stop stop-color="#155fc2" stop-opacity=".085"/>
+  <stop offset="1" stop-color="#087e8b" stop-opacity=".012"/>
+ </linearGradient>
+ <linearGradient id="accent" x2="1" y2=".25">
+  <stop stop-color="#155fc2"/><stop offset="1" stop-color="#087e8b"/>
+ </linearGradient>
+ <linearGradient id="area" x2="0" y2="1">
+  <stop stop-color="#155fc2" stop-opacity=".26"/>
+  <stop offset="1" stop-color="#155fc2" stop-opacity=".015"/>
+ </linearGradient>
+</defs>
+<rect x=".5" y=".5" width="229" height="31" rx="12" fill="#fcfdff" fill-opacity=".6" stroke="#d2dfed"/>
+<rect width="230" height="32" rx="12" fill="url(#surface)"/>
+<text x="115" y="21" font-size="14" fill="#51647b" font-weight="400" text-anchor="middle">Updated 2026-12-28 · UTC+8</text>
+</svg>

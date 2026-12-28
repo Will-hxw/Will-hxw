@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="164"
+ viewBox="0 0 800 164" font-family="Segoe UI,Arial,sans-serif">
+<title>Languages by code size</title>
+<defs>
+ <linearGradient id="surface" x2=".9" y2=".6">
+  <stop stop-color="#70baff" stop-opacity=".085"/>
+  <stop offset="1" stop-color="#50d4c4" stop-opacity=".012"/>
+ </linearGradient>
+ <linearGradient id="accent" x2="1" y2=".25">
+  <stop stop-color="#70baff"/><stop offset="1" stop-color="#50d4c4"/>
+ </linearGradient>
+ <linearGradient id="area" x2="0" y2="1">
+  <stop stop-color="#70baff" stop-opacity=".26"/>
+  <stop offset="1" stop-color="#70baff" stop-opacity=".015"/>
+ </linearGradient>
+</defs>
+<rect x=".5" y=".5" width="799" height="163" rx="12" fill="#101923" fill-opacity=".6" stroke="#303c4c"/>
+<rect width="800" height="164" rx="12" fill="url(#surface)"/>
+<text x="20" y="32" font-size="18" fill="#70baff" font-weight="600" text-anchor="start">Languages by code size</text>
+<rect x="20.00" y="53.00" width="394.49" height="15.00" rx="0" fill="#3975e3"/>
+<rect x="24.00" y="94.00" width="10.00" height="10.00" rx="3" fill="#3975e3"/>
+<text x="42" y="105" font-size="18" fill="#e6edf3" font-weight="400" text-anchor="start">TypeScript</text>
+<text x="240" y="105" font-size="18" fill="#abbaca" font-weight="400" text-anchor="end">51.9%</text>
+<rect x="414.49" y="53.00" width="196.89" height="15.00" rx="0" fill="#4787c0"/>
+<rect x="281.00" y="94.00" width="10.00" height="10.00" rx="3" fill="#4787c0"/>
+<text x="299" y="105" font-size="18" fill="#e6edf3" font-weight="400" text-anchor="start">Python</text>
+<text x="497" y="105" font-size="18" fill="#abbaca" font-weight="400" text-anchor="end">25.9%</text>
+<rect x="611.38" y="53.00" width="79.09" height="15.00" rx="0" fill="#dda622"/>
+<rect x="538.00" y="94.00" width="10.00" height="10.00" rx="3" fill="#dda622"/>
+<text x="556" y="105" font-size="18" fill="#e6edf3" font-weight="400" text-anchor="start">JavaScript</text>
+<text x="754" y="105" font-size="18" fill="#abbaca" font-weight="400" text-anchor="end">10.4%</text>
+<rect x="690.47" y="53.00" width="52.39" height="15.00" rx="0" fill="#cf5482"/>
+<rect x="24.00" y="129.00" width="10.00" height="10.00" rx="3" fill="#cf5482"/>
+<text x="42" y="140" font-size="18" fill="#e6edf3" font-weight="400" text-anchor="start">C++</text>
+<text x="240" y="140" font-size="18" fill="#abbaca" font-weight="400" text-anchor="end">6.9%</text>
+<rect x="742.85" y="53.00" width="10.79" height="15.00" rx="0" fill="#8b5cc1"/>
+<rect x="281.00" y="129.00" width="10.00" height="10.00" rx="3" fill="#8b5cc1"/>
+<text x="299" y="140" font-size="18" fill="#e6edf3" font-weight="400" text-anchor="start">CSS</text>
+<text x="497" y="140" font-size="18" fill="#abbaca" font-weight="400" text-anchor="end">1.4%</text>
+<rect x="753.64" y="53.00" width="26.36" height="15.00" rx="0" fill="#9a75cd"/>
+<rect x="538.00" y="129.00" width="10.00" height="10.00" rx="3" fill="#9a75cd"/>
+<text x="556" y="140" font-size="18" fill="#e6edf3" font-weight="400" text-anchor="start">Others</text>
+<text x="754" y="140" font-size="18" fill="#abbaca" font-weight="400" text-anchor="end">3.5%</text>
+</svg>
