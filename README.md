@@ -110,3 +110,12 @@
 <p align="center">
   <img width="640" src="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/collaboration.svg" alt="Collaboration and followers">
 </p>
+
+<details>
+<summary>Public + private · 55 repositories · 111 PRs · 29 merged · 2026-12-29</summary>
+
+<p align="center">
+  <img width="640" src="./assets/account-2026-12-29.svg" alt="Account snapshot including private repositories, languages, pull requests and commit times">
+</p>
+
+</details>

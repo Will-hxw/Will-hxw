@@ -32,6 +32,12 @@ GitHub proxies these images. This third-party deployment has its own cache and a
 - 累计贡献按未登录访客可见的日历计算，可能含已公开的匿名计数。面积图按月汇总近 365 天贡献。
 - 访问量从计数器启用时开始累计，受图片缓存影响，不是独立访客数。
 
+## Public + private · 2026-12-29
+
+The expandable snapshot is fixed at the date shown. It includes owned public and private repositories. Both language charts exclude forks. The bar sums language bytes and the donut counts primary languages. PRs include authored public and accessible private PRs. The merge rate uses closed PRs (29 of 109). The hourly chart groups searchable author commits across both visibility levels by UTC+8 hour, counting each SHA once. Only aggregates are published.
+
+折叠卡为一次性快照。仓库总数含 Fork，两张语言图均排除 Fork。PR 含公开及账户可见的私有记录，合并率以已结束的 PR 为分母。提交时段按可检索的历史提交去重后统计。其余卡片仍独立更新。
+
 ## Reproduction and updates
 
 Use Python 3.11+, Node.js 22 or 24, npm and an authenticated GitHub CLI with public access. Run from the repository root with a fresh destination outside the source tree.

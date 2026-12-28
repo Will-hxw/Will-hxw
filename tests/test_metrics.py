@@ -179,7 +179,8 @@ class ProfileTests(unittest.TestCase):
             self.assertIn(f'src="{api}{params}&amp;include_all_commits=true&amp;count_private=true"', page)
             lang_params = params.replace("line_height=20", "card_width=590")
             self.assertIn(f'src="{api}/top-langs{lang_params}&amp;layout=compact"', page)
-            self.assertEqual(page.count('width="640"'), 4)
+            self.assertEqual(page.count('width="640"'), 5)
+            self.assertIn('assets/account-2026-12-29.svg', page)
             self.assertEqual(page.count('width="651"'), 1)
             self.assertEqual(page.count("include_all_commits"), 1)
             for name in ("profile-details", "repo-time", "collaboration"):

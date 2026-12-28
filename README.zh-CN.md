@@ -110,3 +110,12 @@
 <p align="center">
   <img width="640" src="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/collaboration.svg" alt="协作统计与关注者">
 </p>
+
+<details>
+<summary>公开与私有汇总 · 55 个仓库 · 111 个 PR · 29 个已合并 · 2026-12-29</summary>
+
+<p align="center">
+  <img width="640" src="./assets/account-2026-12-29.svg" alt="含私有仓库的语言分布、PR 与提交时段快照">
+</p>
+
+</details>
