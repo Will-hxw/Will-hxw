@@ -18,9 +18,9 @@ const theme = resolveTheme('default', {
 const data = JSON.parse(fs.readFileSync(0, 'utf8'));
 const numbers = new Intl.NumberFormat('en-US');
 const colors = new Map(Object.entries({
-  Python: '#3572A5', TypeScript: '#3178c6', JavaScript: '#f1e05a', TeX: '#3D6117',
-  'C++': '#f34b7d', CSS: '#663399', PLpgSQL: '#336790', HTML: '#e34c26',
-  Rust: '#dea584', Go: '#00ADD8', Others: '#8b949e', Unclassified: '#8b949e',
+  Python: '#E07924', TypeScript: '#3178c6', JavaScript: '#EACB39', TeX: '#3D6117',
+  'C++': '#f34b7d', CSS: '#663399', PLpgSQL: '#8250DF', HTML: '#e34c26',
+  Rust: '#dea584', Go: '#00ADD8', Others: '#8957e5', Unclassified: '#8b949e',
 }));
 
 function text(panel, x, y, value, size = 14, anchor = 'start', fill = theme.text) {
@@ -83,7 +83,7 @@ function donut(title, pairs, total) {
   const root = new JSDOM(svg, {contentType: 'image/svg+xml'}).window.document.documentElement;
   // Keep the original chart, reserving one extra legend column for percentages.
   const legend = d3.select(root).select('g[transform="translate(40,0)"]');
-  legend.attr('transform', 'translate(26,0)');
+  legend.attr('transform', 'translate(22,0)');
   const rows = legend.selectAll('text').nodes();
   const keys = legend.selectAll('rect').nodes();
   const step = items.length > 5 ? 21 : 25.2;
@@ -91,7 +91,7 @@ function donut(title, pairs, total) {
     const y = 81 + (i - (items.length - 1) / 2) * step;
     keys[i].setAttribute('y', y - 12);
     rows[i].setAttribute('y', y);
-    text(legend, 136, y, d3.format('.1%')(item.value), 13, 'end');
+    text(legend, 141, y, d3.format('.1%')(item.value), 13, 'end');
   });
   text(d3.select(root), 230, 125, numbers.format(total), 16, 'middle');
   return root.outerHTML;
@@ -107,10 +107,62 @@ function pair(a, b) {
   return root.outerHTML;
 }
 
+function languages(pairs) {
+  const card = new Card('My Programming Languages', 700, 180, theme);
+  const svg = card.getSVG();
+  const total = d3.sum(pairs, d => d[1]);
+  let x = 30;
+  languageItems(pairs).forEach(({name, value, color}, i) => {
+    const width = 640 * value / total;
+    svg.append('rect').attr('x', x).attr('y', 15).attr('width', width)
+      .attr('height', 11).attr('fill', color).attr('stroke', theme.background);
+    x += width;
+    const col = 35 + (i % 2) * 320;
+    const y = 55 + Math.floor(i / 2) * 28;
+    svg.append('circle').attr('cx', col).attr('cy', y - 5).attr('r', 6).attr('fill', color);
+    text(svg, col + 15, y, name + ' (' + value.toFixed(2) + '%)');
+  });
+  return card.toString();
+}
+
+// Unmodified GitHub Readme Stats ranking function. See docs/statistics.md.
+function stats() {
+  const { calculateRank } = require('./calculateRank.mjs');
+  const r = data.ranking;
+  const rank = calculateRank({ ...r, followers: data.followers, all_commits: true });
+  if (!rank.level || !Number.isFinite(rank.percentile)) throw new Error('Invalid rank');
+  const card = new Card('My GitHub Statistics', 700, 226, theme);
+  const svg = card.getSVG();
+  const rows = [
+    [Icon.STAR, 'Total Stars:', r.stars],
+    [Icon.COMMIT, 'Total Commits:', r.commits],
+    [Icon.PR, 'Total PRs:', r.prs],
+    [Icon.ISSUE, 'Total Issues:', r.issues],
+    [Icon.REPOS, 'Contributed to:', r.contributed],
+  ];
+  rows.forEach(([icon, name, value], i) => {
+    const y = 34 + i * 30;
+    svg.append('g').attr('fill', theme.icon).attr('transform', 'translate(30,' + (y-13) + ')').html(icon);
+    const row = svg.append('g').style('font-weight', 600);
+    text(row, 56, y, name, 17);
+    text(row, 248, y, numbers.format(value), 17);
+  });
+  const ring = svg.append('g').attr('transform', 'translate(548,78)');
+  for (const color of ['#d6e5fb', '#539bf5']) {
+    ring.append('circle').attr('r', 54).attr('fill', 'none').attr('stroke', color).attr('stroke-width', 7);
+  }
+  ring.select('circle:last-child').attr('pathLength', 100).attr('transform', 'rotate(-90)')
+    .attr('stroke-linecap', 'round').attr('stroke-dasharray', (100 - rank.percentile) + ' 100');
+  text(ring.append('g').style('font-weight', 600), 0, 12, rank.level, 36, 'middle');
+  return card.toString();
+}
+
 const cards = {
+  stats: stats(),
   'profile-details': profile(),
   'repo-time': pair(donut('Top Languages by Repo', data.counts, data.originals),
     createProductiveCard(data.hours, theme, 8)),
   'collaboration': collaboration(),
 };
+if (data.languages) cards.languages = languages(data.languages);
 process.stdout.write(JSON.stringify(cards));

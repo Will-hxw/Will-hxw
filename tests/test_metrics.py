@@ -65,6 +65,7 @@ class ProfileTests(unittest.TestCase):
             closed=2,
             external=1,
             followers=2,
+            ranking=dict(commits=0, stars=0, prs=0, issues=0, reviews=0, contributed=0),
             reviews=0,
             hours=[1] * 24,
             counts={"C++": 1},
@@ -129,7 +130,7 @@ class ProfileTests(unittest.TestCase):
                 build({**self.data, "projects": {}}, target)
             self.assertFalse(target.exists())
             build(self.data, target)
-            self.assertEqual(len(list(target.rglob("*.svg"))), 9)
+            self.assertEqual(len(list(target.rglob("*.svg"))), 10)
             for svg in target.rglob("*.svg"):
                 content = svg.read_text(encoding="utf8")
                 self.assertNotIn("gradient", content.lower())
@@ -142,6 +143,9 @@ class ProfileTests(unittest.TestCase):
                         "gpsc-root",
                     ):
                         self.assertIn(style, content)
+            stats = (target / "stats.svg").read_text(encoding="utf8")
+            self.assertIn(">C</text>", stats)
+            self.assertIn("Total Commits:", stats)
             combined = (target / "collaboration.svg").read_text(encoding="utf8")
             for field in (
                 "Followers",
@@ -168,23 +172,24 @@ class ProfileTests(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 build(self.data, target)
 
-    def test_same_public_stats_endpoints_in_both_languages(self):
+    def test_profile_cards_in_both_languages(self):
         root = Path(__file__).resolve().parents[1]
-        api = "https://github-readme-stats-eight-theta.vercel.app/api"
-        params = (
-            "?username=Will-hxw&amp;line_height=20&amp;show_icons=true&amp;locale=en"
-        )
         for filename in ("README.md", "README.zh-CN.md"):
             page = (root / filename).read_text(encoding="utf8")
-            self.assertIn(f'src="{api}{params}&amp;include_all_commits=true&amp;count_private=true"', page)
-            lang_params = params.replace("line_height=20", "card_width=590")
-            self.assertIn(f'src="{api}/top-langs{lang_params}&amp;layout=compact"', page)
+            self.assertIn("assets/account-2026-12-29.svg", page)
             self.assertEqual(page.count('width="640"'), 5)
-            self.assertIn('assets/account-2026-12-29.svg', page)
             self.assertEqual(page.count('width="651"'), 1)
-            self.assertEqual(page.count("include_all_commits"), 1)
             for name in ("profile-details", "repo-time", "collaboration"):
                 self.assertIn(f"/generated/{name}.svg", page)
+
+    def test_language_card(self):
+        with tempfile.TemporaryDirectory() as temp:
+            target = Path(temp) / "cards"
+            build({**self.data, "languages": [("Python", 60), ("TypeScript", 40)]}, target)
+            svg = (target / "languages.svg").read_text(encoding="utf8")
+            self.assertEqual(svg.count("#E07924"), 2)
+            self.assertEqual(svg.count("#3178c6"), 2)
+            self.assertIn("Python (60.00%)", svg)
 
     def test_temporal_coverage(self):
         charts = chart_data(self.data)

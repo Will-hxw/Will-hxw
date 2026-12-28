@@ -5,6 +5,7 @@ import re
 import subprocess
 import time
 from collections import Counter
+from xml.etree import ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
 from email.parser import BytesHeaderParser
 from urllib.parse import urlencode
@@ -84,6 +85,10 @@ def repositories():
     while True:
         query = """{user(login:"Will-hxw"){
           createdAt followers{totalCount}
+          contributionsCollection{totalPullRequestReviewContributions}
+          repositoriesContributedTo(first:1,contributionTypes:[COMMIT,ISSUE,PULL_REQUEST,REPOSITORY]){totalCount}
+          pullRequests(first:1){totalCount}
+          issues(states:[OPEN,CLOSED]){totalCount}
           repositories(privacy:PUBLIC,ownerAffiliations:OWNER,first:50,after:%s){
             totalCount pageInfo{hasNextPage endCursor}
             nodes{name isFork stargazerCount forkCount primaryLanguage{name}}
@@ -107,11 +112,34 @@ def repositories():
     return dict(
         joined=user["createdAt"][:10],
         followers=user["followers"]["totalCount"],
+        ranking=dict(
+            stars=sum(r["stargazerCount"] for r in repos.values()),
+            prs=user["pullRequests"]["totalCount"],
+            issues=user["issues"]["totalCount"],
+            reviews=user["contributionsCollection"]["totalPullRequestReviewContributions"],
+            contributed=user["repositoriesContributedTo"]["totalCount"],
+        ),
         repos=len(repos),
         originals=len(originals),
         counts=counts,
         projects=projects,
     )
+
+
+def language_shares():
+    url = ("https://github-readme-stats-eight-theta.vercel.app/api/top-langs"
+           f"?username={USER}&card_width=590&show_icons=true&locale=en&layout=compact")
+    with urlopen(url, timeout=20) as response:
+        root = ET.fromstring(response.read(150000))
+    pairs = []
+    for label in root.findall(".//*[@data-testid='lang-name']"):
+        match = re.fullmatch(r"(.{1,30}) \(([0-9.]+)%\)", (label.text or "").strip())
+        if not match:
+            raise ValueError("Unexpected language label")
+        pairs.append((match[1], float(match[2])))
+    if not 1 <= len(pairs) <= 6 or not 99.9 <= sum(v for _, v in pairs) <= 100.1:
+        raise ValueError("Incomplete language percentages")
+    return pairs
 
 
 def public_calendar(year):
@@ -213,9 +241,18 @@ def collect():
     ]:
         print(key, flush=True)
         data[key] = search("issues", f"author:{USER} {terms}")["total_count"]
+    data["ranking"]["commits"] = search("commits", f"author:{USER}")["total_count"]
     print("Commit distribution", flush=True)
-    data["hours"] = activity(commits(start - 2 * DAY, today + 2 * DAY), start, today)
+    # A push during pagination can shift pages. Retry the whole window.
+    data["hours"] = retry(lambda: activity(
+        commits(start - 2 * DAY, today + 2 * DAY), start, today
+    ))
     print("Reviews", flush=True)
     since = str(start - DAY) + "T16:00:00Z"
     data["reviews"] = reviews(since)
+    try:
+        data["languages"] = language_shares()
+    except (OSError, ValueError, ET.ParseError):
+        # The workflow copies only updated files, keeping the preceding card.
+        print("Language provider unavailable; keeping previous chart.")
     return data

@@ -12,7 +12,7 @@ from xml.etree import ElementTree as ET
 from github_data import PROJECTS, collect
 from metrics import DAY, groups, merge_rate, validate
 
-CHARTS = {"profile-details", "repo-time", "collaboration"}
+CHARTS = {"stats", "profile-details", "repo-time", "collaboration"}
 
 
 def chart_data(data):
@@ -35,6 +35,8 @@ def chart_data(data):
                 "hours",
             )
         },
+        "languages": data.get("languages"),
+        "ranking": data["ranking"],
         "total": sum(v for k, v in calendar.items() if k <= data["today"]),
         "year": list(zip(year, days)),
         "rate": merge_rate(data["merged"], data["closed"]),
@@ -73,7 +75,7 @@ def build(data, target):
     if set(data["projects"]) != set(PROJECTS):
         raise ValueError("Unexpected project list")
     cards = render_charts(data)
-    if cards.keys() != CHARTS:
+    if cards.keys() != (CHARTS | ({"languages"} if data.get("languages") else set())):
         raise ValueError("Incomplete charts")
     for name in PROJECTS:
         for theme, color in (("light", "#57606a"), ("dark", "#a3adb8")):
