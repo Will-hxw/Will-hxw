@@ -6,17 +6,16 @@ These charts describe public activity. They are not measures of expertise. 图�
 
 ## Data sources
 
-The two lead cards use the same public GitHub Readme Stats endpoints as [WJZ-P](https://github.com/WJZ-P). The statistics card requests all-time commits with `include_all_commits=true`.
+The two lead cards use the same public GitHub Readme Stats endpoints as [WJZ-P](https://github.com/WJZ-P). The statistics card requests all-time commits and restricted activity with `include_all_commits=true` and `count_private=true`.
 
-- [My GitHub Statistics](https://github-readme-stats-eight-theta.vercel.app/api?username=Will-hxw&card_width=500&show_icons=true&locale=en&include_all_commits=true) supplies the grade, stars, all-time commits, PRs, issues and repositories contributed to. Its commit total may differ from the public search count on the collaboration card. The grade is the provider's own result. It is not a GitHub rating.
-- [My Programming Languages](https://github-readme-stats-eight-theta.vercel.app/api/top-langs?username=Will-hxw&card_width=500&show_icons=true&locale=en&layout=compact) shows the provider's language percentages. They reflect its repository selection and can differ from the primary-language donut chart.
+- [My GitHub Statistics](https://github-readme-stats-eight-theta.vercel.app/api?username=Will-hxw&line_height=20&show_icons=true&locale=en&include_all_commits=true&count_private=true) supplies the grade, stars, all-time commits, PRs, issues and repositories contributed to. The provider may add anonymized restricted activity to its commit figure. This is not an audited count of unique Git commits. The option does not grant access to private repositories or imply that PR, issue and language totals include them. The grade is the provider's own result. It is not a GitHub rating.
+- [My Programming Languages](https://github-readme-stats-eight-theta.vercel.app/api/top-langs?username=Will-hxw&card_width=590&show_icons=true&locale=en&layout=compact) shows the provider's language percentages. They reflect its repository selection and can differ from the primary-language donut chart.
 
 GitHub proxies these images. This third-party deployment has its own cache and availability. It receives the public username, never a GitHub token. The remaining cards use the local generator described below.
 
 ## Coverage
 
 - **Account.** GitHub GraphQL supplies the UTC registration date, followers, and public repositories owned by Will-hxw. The second repository count excludes forks. Project rows show each project's primary language, stars and forks.
-- **Public commits (all time).** GitHub's public commit search count for `author:Will-hxw` across the available history. Mirrored commits can occur in multiple repositories. The hourly chart deduplicates copies.
 - **Collaboration.** PR and issue totals count publicly searchable authored items separately. External merges exclude repositories owned by Will-hxw. Merge rate divides merged PRs by all closed PRs, including merged ones. Open PRs are excluded. No closed PRs gives a dash.
 - **Reviews.** Submitted public review records in the last 365 days, including comment-only reviews. Count distinct review IDs on PRs found by `reviewed-by:Will-hxw`. This is not a count of unique PRs or GitHub calendar review credits.
 - **Calendar.** Sum GitHub's signed-out [contribution calendar](https://github.com/Will-hxw) by date from registration. Publicly shared anonymized counts may be included. No access to private repositories is required. The monthly area chart covers the past 365 days.
@@ -26,9 +25,9 @@ GitHub proxies these images. This third-party deployment has its own cache and a
 
 ## 中文说明
 
-- 综合评级、获星、历史累计提交、PR、Issue、参与仓库和语言横条图来自 README 中直连的第三方服务。综合卡启用 `include_all_commits=true`，其提交总数与协作卡的公开搜索计数可能不同。该服务独立缓存，评级不是 GitHub 官方评价。
+- 综合评级、获星、历史累计提交、PR、Issue、参与仓库和语言横条图来自 README 中直连的第三方服务。综合卡启用 `include_all_commits=true&count_private=true`，其中可能包含匿名受限活动，不能视为按 SHA 去重的提交总数。该服务独立缓存，评级不是 GitHub 官方评价。
 - 其余统计由 GitHub Actions 定时生成。注册日期采用 UTC，公开仓库含 Fork，另列非 Fork 数量。语言环图按非 Fork 仓库的主语言计数。
-- 协作卡的累计提交数按公开搜索索引统计，可能含镜像重复项。近 365 天的提交时段图按 SHA 去重，采用东八区作者时间。
+- 近 365 天的公开提交时段图按 SHA 去重，采用东八区作者时间。
 - 合并率为已合并 PR 数除以已结束 PR 数。外部合并排除本人名下的仓库。评审统计近 365 天提交的公开评审记录，含仅评论的评审。
 - 累计贡献按未登录访客可见的日历计算，可能含已公开的匿名计数。面积图按月汇总近 365 天贡献。
 - 访问量从计数器启用时开始累计，受图片缓存影响，不是独立访客数。

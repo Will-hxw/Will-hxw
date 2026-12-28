@@ -92,21 +92,21 @@
 ## GitHub Stats
 
 <p align="center">
-  <img width="590" src="https://github-readme-stats-eight-theta.vercel.app/api?username=Will-hxw&amp;card_width=500&amp;show_icons=true&amp;locale=en&amp;include_all_commits=true" alt="My GitHub Statistics · all-time commits">
+  <img width="640" src="https://github-readme-stats-eight-theta.vercel.app/api?username=Will-hxw&amp;line_height=20&amp;show_icons=true&amp;locale=en&amp;include_all_commits=true&amp;count_private=true" alt="My GitHub Statistics · all-time commits with restricted activity">
 </p>
 
 <p align="center">
-  <img width="590" src="https://github-readme-stats-eight-theta.vercel.app/api/top-langs?username=Will-hxw&amp;card_width=500&amp;show_icons=true&amp;locale=en&amp;layout=compact" alt="My Programming Languages">
+  <img width="640" src="https://github-readme-stats-eight-theta.vercel.app/api/top-langs?username=Will-hxw&amp;card_width=590&amp;show_icons=true&amp;locale=en&amp;layout=compact" alt="My Programming Languages">
 </p>
 
 <p align="center">
-  <img width="590" src="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/profile-details.svg" alt="Profile and annual contributions">
+  <img width="640" src="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/profile-details.svg" alt="Profile and annual contributions">
 </p>
 
 <p align="center">
-  <img width="590" src="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/repo-time.svg" alt="Languages by repository and hourly commits (UTC+8)">
+  <img width="651" src="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/repo-time.svg" alt="Languages by repository and hourly commits (UTC+8)">
 </p>
 
 <p align="center">
-  <img width="590" src="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/collaboration.svg" alt="Collaboration and all-time public commits">
+  <img width="640" src="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/collaboration.svg" alt="Collaboration and followers">
 </p>

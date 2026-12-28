@@ -92,21 +92,21 @@
 ## GitHub 统计
 
 <p align="center">
-  <img width="590" src="https://github-readme-stats-eight-theta.vercel.app/api?username=Will-hxw&amp;card_width=500&amp;show_icons=true&amp;locale=en&amp;include_all_commits=true" alt="GitHub 累计提交、获星、PR、议题、参与仓库和评级">
+  <img width="640" src="https://github-readme-stats-eight-theta.vercel.app/api?username=Will-hxw&amp;line_height=20&amp;show_icons=true&amp;locale=en&amp;include_all_commits=true&amp;count_private=true" alt="GitHub 累计提交（含受限活动）、获星、PR、议题、参与仓库和评级">
 </p>
 
 <p align="center">
-  <img width="590" src="https://github-readme-stats-eight-theta.vercel.app/api/top-langs?username=Will-hxw&amp;card_width=500&amp;show_icons=true&amp;locale=en&amp;layout=compact" alt="编程语言代码量分布">
+  <img width="640" src="https://github-readme-stats-eight-theta.vercel.app/api/top-langs?username=Will-hxw&amp;card_width=590&amp;show_icons=true&amp;locale=en&amp;layout=compact" alt="编程语言代码量分布">
 </p>
 
 <p align="center">
-  <img width="590" src="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/profile-details.svg" alt="个人资料与年度贡献">
+  <img width="640" src="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/profile-details.svg" alt="个人资料与年度贡献">
 </p>
 
 <p align="center">
-  <img width="590" src="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/repo-time.svg" alt="仓库主语言与提交时段（UTC+8）">
+  <img width="651" src="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/repo-time.svg" alt="仓库主语言与提交时段（UTC+8）">
 </p>
 
 <p align="center">
-  <img width="590" src="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/collaboration.svg" alt="协作统计与历史公开提交">
+  <img width="640" src="https://raw.githubusercontent.com/Will-hxw/Will-hxw/generated/collaboration.svg" alt="协作统计与关注者">
 </p>

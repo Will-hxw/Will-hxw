@@ -24,7 +24,6 @@ def validate(d):
         0 <= d["external"] <= d["merged"] <= d["closed"]
         and 0 < d["originals"] <= d["repos"]
         and sum(d["counts"].values()) == d["originals"]
-        and d["commits"] > 0
         and len(d["hours"]) == 24
         and min(d["hours"]) >= 0
         and sum(d["days"].values()) > 0

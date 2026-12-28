@@ -65,7 +65,6 @@ class ProfileTests(unittest.TestCase):
             closed=2,
             external=1,
             followers=2,
-            commits=42,
             reviews=0,
             hours=[1] * 24,
             counts={"C++": 1},
@@ -84,7 +83,7 @@ class ProfileTests(unittest.TestCase):
         self.assertAlmostEqual(sum(v for _, v in items), 1)
 
     def test_inconsistent_totals(self):
-        for change in [dict(hours=[]), dict(merged=4), dict(days={}), dict(commits=0)]:
+        for change in [dict(hours=[]), dict(merged=4), dict(days={}), dict(external=5)]:
             with self.assertRaises(ValueError):
                 validate({**self.data, **change})
 
@@ -150,10 +149,10 @@ class ProfileTests(unittest.TestCase):
                 "Merge rate (closed PRs)",
                 "Reviews (365 days)",
                 "External merges",
-                "Public commits (all time)",
                 "Updated",
             ):
                 self.assertIn(field, combined)
+            self.assertNotIn("Public commits", combined)
             activity = (target / "repo-time.svg").read_text(encoding="utf8")
             self.assertIn("Commits (UTC +8.00)", activity)
             self.assertIn("Top Languages by Repo", activity)
@@ -173,12 +172,15 @@ class ProfileTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         api = "https://github-readme-stats-eight-theta.vercel.app/api"
         params = (
-            "?username=Will-hxw&amp;card_width=500&amp;show_icons=true&amp;locale=en"
+            "?username=Will-hxw&amp;line_height=20&amp;show_icons=true&amp;locale=en"
         )
         for filename in ("README.md", "README.zh-CN.md"):
             page = (root / filename).read_text(encoding="utf8")
-            self.assertIn(f'src="{api}{params}&amp;include_all_commits=true"', page)
-            self.assertIn(f'src="{api}/top-langs{params}&amp;layout=compact"', page)
+            self.assertIn(f'src="{api}{params}&amp;include_all_commits=true&amp;count_private=true"', page)
+            lang_params = params.replace("line_height=20", "card_width=590")
+            self.assertIn(f'src="{api}/top-langs{lang_params}&amp;layout=compact"', page)
+            self.assertEqual(page.count('width="640"'), 4)
+            self.assertEqual(page.count('width="651"'), 1)
             self.assertEqual(page.count("include_all_commits"), 1)
             for name in ("profile-details", "repo-time", "collaboration"):
                 self.assertIn(f"/generated/{name}.svg", page)

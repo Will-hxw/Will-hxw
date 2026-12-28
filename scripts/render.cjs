@@ -45,13 +45,13 @@ function profile() {
 }
 
 function collaboration() {
-  const card = new Card('Collaboration', 700, 157, theme);
+  const card = new Card('Collaboration', 700, 126, theme);
   const svg = card.getSVG();
+  svg.append('g').attr('fill', theme.icon).attr('transform', 'translate(370,-15)').html(Icon.PEOPLE);
+  text(svg, 394, -2, 'Followers ' + numbers.format(data.followers));
   text(svg, 670, -2, 'Updated ' + data.today + ' · UTC+8', 12, 'end', '#57606a');
   const rows = [
-    [Icon.COMMIT, 'Public commits (all time)', numbers.format(data.commits)],
     [Icon.MERGE, 'Merged PRs', numbers.format(data.merged)],
-    [Icon.PEOPLE, 'Followers', numbers.format(data.followers)],
     [Icon.PR, 'Merge rate (closed PRs)', data.rate],
     [Icon.CODE_REVIEW, 'Reviews (365 days)', numbers.format(data.reviews)],
     [Icon.LINK, 'External merges', numbers.format(data.external)],

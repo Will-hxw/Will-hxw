@@ -213,7 +213,6 @@ def collect():
     ]:
         print(key, flush=True)
         data[key] = search("issues", f"author:{USER} {terms}")["total_count"]
-    data["commits"] = search("commits", f"author:{USER}")["total_count"]
     print("Commit distribution", flush=True)
     data["hours"] = activity(commits(start - 2 * DAY, today + 2 * DAY), start, today)
     print("Reviews", flush=True)

@@ -28,7 +28,6 @@ def chart_data(data):
                 "repos",
                 "originals",
                 "followers",
-                "commits",
                 "merged",
                 "reviews",
                 "external",
