@@ -2,6 +2,7 @@ import sys
 import tempfile
 import unittest
 from datetime import date
+from subprocess import CompletedProcess
 from pathlib import Path
 from unittest.mock import patch
 
@@ -9,6 +10,46 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import github_data as source
 from generate import build, chart_data, project_text
 from metrics import DAY, groups, merge_rate, rank, validate
+
+
+class RequestTests(unittest.TestCase):
+    @patch.object(source.time, "sleep")
+    @patch.object(source.subprocess, "run")
+    def test_secondary_limit_then_success(self, run, sleep):
+        limited = CompletedProcess(
+            [],
+            1,
+            b"HTTP/2 403 Forbidden\r\n\r\n{}",
+            b"gh: You have exceeded a secondary rate limit.",
+        )
+        success = CompletedProcess(
+            [],
+            0,
+            b'HTTP/2 200 OK\r\nContent-Type: application/json\r\n\r\n{"total_count":3}',
+            b"",
+        )
+        run.side_effect = [limited, limited, success]
+        self.assertEqual(source.search("issues", "is:pr")["total_count"], 3)
+        self.assertEqual([c.args[0] for c in sleep.call_args_list], [7, 60, 120])
+
+    @patch.object(source.time, "sleep")
+    @patch.object(source.subprocess, "run")
+    def test_retry_after_and_reset(self, run, sleep):
+        run.side_effect = [
+            CompletedProcess(
+                [], 1, b"HTTP/2 429 Too Many Requests\nRetry-After: 95\n\n{}", b""
+            ),
+            CompletedProcess(
+                [],
+                1,
+                b"HTTP/2 403 Forbidden\nx-ratelimit-remaining: 0\nx-ratelimit-reset: 1180\n\n{}",
+                b"",
+            ),
+            CompletedProcess([], 0, b"HTTP/2 200 OK\n\n[]", b""),
+        ]
+        with patch.object(source.time, "time", return_value=1000):
+            self.assertEqual(source.api("repos/test/test/pulls"), [])
+        self.assertEqual([c.args[0] for c in sleep.call_args_list], [95, 181])
 
 
 class ProfileTests(unittest.TestCase):

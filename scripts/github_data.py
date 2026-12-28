@@ -6,6 +6,7 @@ import subprocess
 import time
 from collections import Counter
 from datetime import date, datetime, timedelta, timezone
+from email.parser import BytesHeaderParser
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
@@ -15,10 +16,25 @@ DAY = timedelta(days=1)
 PROJECTS = ("QQLore", "drawio-diagram-builder", "parlance")
 
 
+class RateLimited(RuntimeError):
+    def __init__(self, headers):
+        super().__init__("GitHub API rate limit reached")
+        self.wait = int(headers.get("Retry-After", 0))
+        if headers.get("X-RateLimit-Remaining") == "0":
+            reset = int(headers.get("X-RateLimit-Reset", 0))
+            self.wait = max(self.wait, reset - int(time.time()) + 1)
+
+
 def retry(call):
-    for pause in (2, 8, 30, None):
+    for attempt, pause in enumerate((2, 8, 30, None)):
         try:
             return call()
+        except RateLimited as error:
+            if pause is None:
+                raise
+            delay = max(error.wait, 60 * 2**attempt)
+            print(f"GitHub rate limit, retrying in {delay}s", flush=True)
+            time.sleep(delay)
         except (OSError, ValueError, RuntimeError, subprocess.SubprocessError):
             if pause is None:
                 raise
@@ -27,15 +43,24 @@ def retry(call):
 
 def api(path, query=None):
     def request():
-        args = ["gh", "api", path]
+        args = ["gh", "api", "--include", path]
         body = None
         if query:
             args += ["--input", "-"]
             body = json.dumps({"query": query}).encode()
         response = subprocess.run(args, input=body, capture_output=True, timeout=45)
+        head, _, payload = response.stdout.replace(b"\r\n", b"\n").partition(b"\n\n")
         if response.returncode:
+            headers = BytesHeaderParser().parsebytes(head.partition(b"\n")[2])
+            if (
+                b"rate limit" in response.stderr.lower()
+                or b" 429 " in head
+                or "Retry-After" in headers
+                or headers.get("X-RateLimit-Remaining") == "0"
+            ):
+                raise RateLimited(headers)
             raise RuntimeError(response.stderr.decode(errors="replace")[:240])
-        data = json.loads(response.stdout)
+        data = json.loads(payload)
         if isinstance(data, dict) and (
             data.get("errors") or data.get("incomplete_results")
         ):
@@ -49,6 +74,8 @@ def search(resource, terms, page=1, size=1):
     params = {"q": terms + " is:public", "page": page, "per_page": size}
     if resource == "commits":
         params.update(sort="author-date", order="desc")
+    # Space out the paginated commit and issue searches in scheduled runs.
+    time.sleep(7)
     return api("search/" + resource + "?" + urlencode(params))
 
 
